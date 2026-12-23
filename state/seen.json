@@ -1,6 +1,6 @@
 {
  "last_run": {
-  "google_shopping": 1797948866
+  "google_shopping": 1798034236
  },
  "links": {
   "google|ABOUT YOU|5PM Sneaker low 'MARINE' Damen Gr\u00f6\u00dfe": "https://www.aboutyou.de/p/5pm/sneaker-low-marine-31733261?vid=89964705&view=adp&om_channel=PLA&force-language=1&srsltid=AYCX9vLKlGTc-W7K4TVDPrTg_s2H8M2oaF2FsCkUhDWMGoqdkZmZ7T9Ix1M",
@@ -96,6 +96,7 @@
   "google|Under Armour Germany|Under Armour D Fox 3 Basketballschuhe": "https://www.underarmour.de/de-de/p/d.-fox-3/6009223.html?dwvar_6009223_color=100&dwvar_6009223_size=9%2F10.5&srsltid=AYCX9vJZy_guwWWQjqQuts_25oFye7uhpFOxaTQUxnIpQ1Ezk64wUC5peeE",
   "google|Under Armour Germany|Under Armour D. Fox 3 Black/ Horizon Blue/ Hyper Green EUR": "https://www.underarmour.de/de-de/p/d.-fox-3/6009223.html?dwvar_6009223_color=002&dwvar_6009223_size=13%2F14.5&srsltid=AYCX9vKM0QVHIZi00qoFo2AoZ6c-sAa8mWStirsiQjbzk-rf4sTbKdB7xUw",
   "google|Zalando|Michael Kors Dottie Lace UP Sneaker low Damen": "https://www.zalando.de/michael-michael-kors-dottie-lace-up-sneaker-low-optic-white-mk111a1oo-a11.html?ssku=MK111A1OO-A110055000&lang=de&otid=default",
+  "google|adidas.de|adidas Believe That 1": "https://www.adidas.de/believe-that-1/JQ9478.html",
   "google|adidas.de|adidas Climacool F50 Herren": "https://www.adidas.de/climacool-f50-schuh/KI9347.html",
   "google|adidas.de|adidas Harden Herren Volume 10": "https://www.adidas.de/harden-volume-10-schuh/JQ9453.html",
   "google|adidas.de|adidas Herren Anthony Edwards 1 Low": "https://www.adidas.de/anthony-edwards-1-low-basketballschuh/JQ6140.html",
@@ -198,8 +199,8 @@
    "ts": 1795074076
   },
   "stockx|nike-kobe-a-d-protro-ruthless-precision|16": {
-   "price": 197.0,
-   "ts": 1797948896
+   "price": 198.0,
+   "ts": 1798034293
   }
  }
 }
