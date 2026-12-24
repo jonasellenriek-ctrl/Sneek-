@@ -1,0 +1,58 @@
+name: Aktien-Agent
+
+on:
+  schedule:
+    - cron: "23 1 * * 2-6"    # Di-Sa nachts, nach dem US-Börsenschluss des Vortags
+  workflow_dispatch:
+    inputs:
+      befehl:
+        description: "lauf = Bericht mailen, rueckblick = Regeln an der Vergangenheit testen"
+        type: choice
+        options: [lauf, rueckblick]
+        default: lauf
+
+permissions:
+  contents: write             # um state/aktien_uebung.json zu speichern
+
+concurrency:
+  group: aktien
+  cancel-in-progress: false
+
+jobs:
+  aktien:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-aktien.txt
+      - run: pip install -r requirements-aktien.txt
+      - name: Rückblick
+        if: inputs.befehl == 'rueckblick'
+        run: python -m aktien.main rueckblick | tee -a "$GITHUB_STEP_SUMMARY"
+      # Bericht nie als Artefakt hochladen: Das Repo ist öffentlich.
+      - name: Täglicher Lauf
+        if: inputs.befehl != 'rueckblick'
+        env:
+          AKTIEN_DEPOT: ${{ secrets.AKTIEN_DEPOT }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IMAP_HOST: ${{ secrets.IMAP_HOST }}
+          IMAP_USER: ${{ secrets.IMAP_USER }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: python -m aktien.main lauf ${{ github.event_name == 'workflow_dispatch' && '--immer' || '' }}
+      - name: Übungsdepot speichern
+        if: inputs.befehl != 'rueckblick'
+        run: |
+          git config user.name "aktien-bot"
+          git config user.email "aktien-bot@users.noreply.github.com"
+          [ -f state/aktien_uebung.json ] || exit 0
+          git add state/aktien_uebung.json
+          git diff --cached --quiet || (git commit -m "state: Übungsdepot [skip ci]" && git pull --rebase && git push)

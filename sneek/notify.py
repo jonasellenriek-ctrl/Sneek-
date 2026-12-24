@@ -235,14 +235,43 @@ def _fetch_images(deals: list[Deal], limit: int = 30) -> dict[str, tuple[str, by
     return out
 
 
-def send_report(deals: list[Deal], new: list[Deal], errors: list[str], cfg: dict) -> bool:
+def mail_account() -> dict | None:
+    """Zugangsdaten aus den Secrets oder None, wenn etwas fehlt."""
     user = env("SMTP_USER") or env("IMAP_USER")
     pw = env("SMTP_PASSWORD") or env("IMAP_PASSWORD")
     host = env("SMTP_HOST") or SMTP_DEFAULTS.get((env("IMAP_HOST") or "").lower())
     to = env("ALERT_EMAIL_TO") or user
     if not (host and user and pw and to):
         log.warning("E-Mail nicht konfiguriert (SMTP_* bzw. IMAP_* Secrets fehlen)")
+        return None
+    return {"user": user, "password": pw, "host": host, "to": to}
+
+
+def deliver(msg: MIMEMultipart) -> bool:
+    konto = mail_account()
+    if not konto:
         return False
+    for attempt in range(4):  # GMX drosselt manchmal kurz ("450 try again later")
+        try:
+            with smtplib.SMTP(konto["host"], int(env("SMTP_PORT") or 587), timeout=60) as s:
+                s.starttls()
+                s.login(konto["user"], konto["password"])
+                s.send_message(msg)
+            log.info("Report gesendet")
+            return True
+        except (smtplib.SMTPException, OSError) as e:
+            log.warning("Mail-Fehler (Versuch %d/4): %s", attempt + 1, e)
+            if attempt < 3:
+                time.sleep(90 * (attempt + 1))
+    log.error("Report konnte nicht gesendet werden")
+    return False
+
+
+def send_report(deals: list[Deal], new: list[Deal], errors: list[str], cfg: dict) -> bool:
+    konto = mail_account()
+    if not konto:
+        return False
+    user, to = konto["user"], konto["to"]
 
     images = _fetch_images(deals)
     subject, html = build_report(
@@ -264,20 +293,7 @@ def send_report(deals: list[Deal], new: list[Deal], errors: list[str], cfg: dict
         part.add_header("Content-Disposition", "inline", filename=cid.split("@")[0] + "." + sub)
         msg.attach(part)
 
-    for attempt in range(4):  # GMX drosselt manchmal kurz ("450 try again later")
-        try:
-            with smtplib.SMTP(host, int(env("SMTP_PORT") or 587), timeout=60) as s:
-                s.starttls()
-                s.login(user, pw)
-                s.send_message(msg)
-            log.info("Report an %s gesendet (%d Bilder eingebettet)", to, len(images))
-            return True
-        except (smtplib.SMTPException, OSError) as e:
-            log.warning("Mail-Fehler (Versuch %d/4): %s", attempt + 1, e)
-            if attempt < 3:
-                time.sleep(90 * (attempt + 1))
-    log.error("Report konnte nicht gesendet werden")
-    return False
+    return deliver(msg)
 
 
 def telegram(deals: list[Deal]) -> None:

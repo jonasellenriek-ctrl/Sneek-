@@ -6,6 +6,8 @@ jeder Schuh mit Foto, direktem Link in den Shop und einer **Bewertung von 1–10
 (Rabatt, Preis, Modell, Größen-Sicherheit, Shop). Ganz oben: das **🐍 Kobe-Radar** für Nike Kobe in US 16.
 Dazu die passenden Aktionen von **Zalando Lounge** und **BestSecret**.
 
+> Im selben Repo läuft auch der **Aktien-Agent**: Anleitung in [AKTIEN.md](AKTIEN.md).
+
 ## Woher die Deals kommen
 
 | Quelle | Was sie abdeckt | Größe 16 geprüft? |

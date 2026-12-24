@@ -1,0 +1,101 @@
+# Einstellungen des Aktien-Agenten. Anleitung: AKTIEN.md
+# ACHTUNG: Das Repo ist öffentlich. Hier nur Übungswerte eintragen,
+# dein echtes Depot gehört ins Secret AKTIEN_DEPOT.
+
+uebungsdepot:
+  startkapital: 5000        # simuliertes Geld in Euro
+  sparrate: 0               # simulierte Einzahlung pro Monat in Euro
+
+strategie:
+  kern_anteil: 0.80         # Anteil Welt-ETF, der Rest geht in Einzelaktien
+  anzahl_aktien: 5          # so viele Einzelaktien höchstens gleichzeitig
+  max_pro_sektor: 2
+  halte_puffer: 2           # verkauft wird erst unter Rang (anzahl_aktien * halte_puffer)
+  notbremse: 0.25           # Verkauf bei 25 % Verlust gegenüber dem Kaufkurs
+  mindestorder: 100         # kleinere Orders lohnen wegen der Gebühr nicht
+
+kosten:
+  gebuehr: 1.0              # Euro pro Order
+  spanne: 0.0015            # Kursaufschlag/-abschlag (Spread), 0,15 %
+
+steuer:
+  satz: 0.26375             # Abgeltungsteuer + Soli, ohne Kirchensteuer
+  pauschbetrag: 1000        # Sparerpauschbetrag pro Jahr
+
+bericht:
+  wochentag: 5              # Wochenbericht: 5 = Samstag (0 = Montag). Bei Handlungsbedarf kommt immer eine Mail.
+
+pruefer:                    # Claude prüft Kaufkandidaten auf Warnsignale (nur mit ANTHROPIC_API_KEY)
+  modell: claude-opus-5-6
+  max_suchen: 12
+
+kern:
+  ticker: VWCE.DE
+  name: Vanguard FTSE All-World (thesaurierend)
+  isin: IE00BK5BQT80
+kern_alternativen:          # zählen im echten Depot ebenfalls als Kern
+  EUNL.DE: [iShares Core MSCI World, IE00B4L5Y983]
+  IUSQ.DE: [iShares MSCI ACWI, IE00B6R52259]
+  VGWL.DE: [Vanguard FTSE All-World (ausschüttend), IE00B3RBWM25]
+  SPYI.DE: [SPDR MSCI ACWI IMI, IE00B3YLTY66]
+kern_rueckblick: IUSQ.DE    # iShares MSCI ACWI, hat eine längere Kurshistorie als VWCE
+
+# Auswahlliste: große, liquide Firmen. Format: Ticker: [Name, ISIN, Sektor]
+aktien:
+  AAPL: [Apple, US0378331005, Technologie]
+  MSFT: [Microsoft, US5949181045, Technologie]
+  NVDA: [Nvidia, US67066G1040, Technologie]
+  AVGO: [Broadcom, US11135F1012, Technologie]
+  ORCL: [Oracle, US68389X1054, Technologie]
+  CRM: [Salesforce, US79466L3024, Technologie]
+  AMD: [AMD, US0079031078, Technologie]
+  CSCO: [Cisco, US17275R1023, Technologie]
+  IBM: [IBM, US4592001014, Technologie]
+  TXN: [Texas Instruments, US8825081040, Technologie]
+  SAP.DE: [SAP, DE0007164600, Technologie]
+  ASML.AS: [ASML, NL0010273215, Technologie]
+  GOOGL: [Alphabet A, US02079K3059, Kommunikation]
+  META: [Meta Platforms, US30303M1027, Kommunikation]
+  NFLX: [Netflix, US64110L1061, Kommunikation]
+  DTE.DE: [Deutsche Telekom, DE0005557508, Kommunikation]
+  AMZN: [Amazon, US0231351067, Konsum]
+  HD: [Home Depot, US4370761029, Konsum]
+  MCD: [McDonald's, US5801351017, Konsum]
+  MC.PA: [LVMH, FR0000121014, Konsum]
+  ADS.DE: [Adidas, DE000A1EWWW0, Konsum]
+  PG: [Procter & Gamble, US7427181091, Basiskonsum]
+  KO: [Coca-Cola, US1912161007, Basiskonsum]
+  PEP: [PepsiCo, US7134481081, Basiskonsum]
+  WMT: [Walmart, US9311421039, Basiskonsum]
+  COST: [Costco, US22160K1051, Basiskonsum]
+  NESN.SW: [Nestlé, CH0038863350, Basiskonsum]
+  OR.PA: [L'Oréal, FR0000120321, Basiskonsum]
+  JPM: [JPMorgan Chase, US46625H1005, Finanzen]
+  V: [Visa A, US92826C8394, Finanzen]
+  MA: [Mastercard A, US57636Q1040, Finanzen]
+  BRK-B: [Berkshire Hathaway B, US0846707026, Finanzen]
+  ALV.DE: [Allianz, DE0008404005, Finanzen]
+  MUV2.DE: [Münchener Rück, DE0008430026, Finanzen]
+  JNJ: [Johnson & Johnson, US4781601046, Gesundheit]
+  LLY: [Eli Lilly, US5324571083, Gesundheit]
+  UNH: [UnitedHealth, US91324P1021, Gesundheit]
+  ABBV: [AbbVie, US00287Y1091, Gesundheit]
+  MRK: [Merck & Co., US58933Y1055, Gesundheit]
+  NOVN.SW: [Novartis, CH0012005267, Gesundheit]
+  ROP.SW: [Roche Partizipationsschein, CH1499059983, Gesundheit]
+  NOVO-B.CO: [Novo Nordisk B, DK0062498333, Gesundheit]
+  AZN.L: [AstraZeneca, GB0009895292, Gesundheit]
+  CAT: [Caterpillar, US1491231015, Industrie]
+  GE: [GE Aerospace, US3696043013, Industrie]
+  SIE.DE: [Siemens, DE0007236101, Industrie]
+  SU.PA: [Schneider Electric, FR0000121972, Industrie]
+  AIR.PA: [Airbus, NL0000235190, Industrie]
+  RHM.DE: [Rheinmetall, DE0007030009, Industrie]
+  XOM: [ExxonMobil, US30231G1022, Energie]
+  CVX: [Chevron, US1667641005, Energie]
+  SHEL.L: [Shell, GB00BP6MXD84, Energie]
+  TTE.PA: [TotalEnergies, FR0000120271, Energie]
+  LIN: [Linde, IE000S9YS762, Grundstoffe]
+  BAS.DE: [BASF, DE000BASF111, Grundstoffe]
+  NEE: [NextEra Energy, US65339F1012, Versorger]
+  IBE.MC: [Iberdrola, ES0144580Y14, Versorger]
