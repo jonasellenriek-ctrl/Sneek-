@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mein Übungsdepot</title>
 <meta name="claude:search" content="Eine App, die eine einmonatige Geldanlage-Simulation mit 1.500 Euro Spielgeld zeigt. Man sieht Depotwert und Vergleich mit einem Welt-ETF als Liniendiagramm, die gehaltenen Aktien, ein Tagebuch mit täglichen Berichten und eine Anleitung, wie man selbst online ein Depot eröffnet. Weiß mit blauem Kopf, unten eine Leiste mit drei Ansichten. Auch: Musterdepot, Börsenspiel, Portfolio-Tracker.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Übungsdepot">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a5cff">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#101418,#f1f4f8);--mut:light-dark(#56606b,#a3adb8);
@@ -10,9 +14,9 @@
 --good:light-dark(#0b7a43,#4fd08a);--bad:light-dark(#c2261f,#ff8078);--warn:light-dark(#8a5a00,#ffc24a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1000px;margin:auto}
-.top{background:var(--top);color:#fff}
+.top{background:var(--top);color:#fff;padding-top:calc(clamp(24px,4vw,48px) + env(safe-area-inset-top,0px))}
 h1{font-size:18px;font-weight:600;margin:0}h2{font-size:26px;line-height:1.1;font-weight:800;margin:0 0 14px}h3{font-size:18px;margin:0 0 4px}
 p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
 .big{font-size:clamp(44px,12vw,76px);font-weight:800;line-height:1.05;margin:8px 0 6px;font-variant-numeric:tabular-nums}
@@ -125,5 +129,9 @@ const baue=d=>{D=d;const B=d.berichte,b=B.at(-1),g=d.wert-d.einsatz,ab=d.wert-d.
  $('tage').textContent=B.length+(B.length==1?' Bericht':' Berichte');
  $('buch').innerHTML=[...B].reverse().map((r,i)=>`<div><div class="hd"><h3>${lang(r.tag)}</h3><b class="num">${eur(r.wert)}</b></div>${i<B.length-1?`<div class="small num ${kl(r.diff)}">${vz(r.diff)} zum Vortag</div>`:''}<p>${esc(r.text)}</p>${r.handel.map(h=>`<p class="small mut">${h.art=='kauf'?'Gekauft':'Verkauft'}: ${esc(h.name)} für ${eur(h.betrag)}. ${esc(h.grund)}</p>`).join('')}</div>`).join('');
  if(B.length>1){$('verlauf').hidden=false;ro=new ResizeObserver(male);ro.observe($('svg'))}};
-fetch('daten.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(baue).catch(()=>{$('wert').textContent='Keine Daten';$('gewinn').textContent='Die Kurse konnten nicht geladen werden. Lade die Seite neu.'});
+const hol=()=>fetch('daten.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+hol().then(baue).catch(()=>{$('wert').textContent='Keine Daten';$('gewinn').textContent='Die Kurse konnten nicht geladen werden. Lade die Seite neu.'});
+// Als App geöffnet bleibt die Seite im Hintergrund stehen: beim Zurückkehren nach neuen Zahlen sehen
+addEventListener('visibilitychange',()=>{if(!document.hidden&&D)hol().then(d=>{if(JSON.stringify(d)!=JSON.stringify(D))location.reload()}).catch(()=>{})});
+if(location.hostname.endsWith('github.io')||location.hostname=='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }</script></body></html>

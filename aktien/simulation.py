@@ -22,7 +22,7 @@ from .main import uebung_fortschreiben
 ROOT = Path(__file__).resolve().parent.parent
 STAND = ROOT / "state" / "simulation.json"
 URTEILE = ROOT / "state" / "simulation_urteile.json"
-APP_DATEN = ROOT / "aktien" / "app" / "daten.json"
+APP_DATEN = ROOT / "docs" / "daten.json"
 log = logging.getLogger("aktien")
 
 
