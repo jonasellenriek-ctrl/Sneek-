@@ -1,6 +1,7 @@
 """Start:
   python -m aktien.main lauf                                täglicher Lauf (bucht, mailt, speichert)
   python -m aktien.main lauf --trocken --vorschau b.html    nichts senden, nichts speichern
+  python -m aktien.main simulation                          einmonatige Simulation fortschreiben (Daten der App)
   python -m aktien.main rueckblick                          Regeln an der Vergangenheit testen
 """
 from __future__ import annotations
@@ -142,7 +143,7 @@ def lauf(cfg: dict, args: argparse.Namespace) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("befehl", choices=["lauf", "rueckblick"])
+    ap.add_argument("befehl", choices=["lauf", "simulation", "rueckblick"])
     ap.add_argument("--trocken", action="store_true", help="nichts senden, nichts speichern")
     ap.add_argument("--vorschau", help="Bericht als HTML-Datei speichern")
     ap.add_argument("--immer", action="store_true", help="auch ohne Anlass voll prüfen und mailen")
@@ -152,6 +153,9 @@ def main() -> None:
     cfg = yaml.safe_load((ROOT / "aktien" / "konfig.yaml").read_text())
     if args.befehl == "lauf":
         lauf(cfg, args)
+    elif args.befehl == "simulation":
+        from . import simulation
+        simulation.lauf(cfg)
     else:
         k = kurse.lade(list(cfg["aktien"]), takt=cfg["kern_rueckblick"], jahre=args.jahre)
         print(rueckblick.als_text(rueckblick.laufe(k, cfg)))

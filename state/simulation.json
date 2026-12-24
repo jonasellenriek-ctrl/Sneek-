@@ -1,0 +1,62 @@
+{
+ "depot": {
+  "bargeld": 1500.0,
+  "positionen": {},
+  "offen": [
+   {
+    "art": "kauf",
+    "ticker": "KO",
+    "grund": "Rang 1 der Trendliste, freier Platz",
+    "betrag": 150.0,
+    "anteil": 1.0
+   },
+   {
+    "art": "kauf",
+    "ticker": "CVX",
+    "grund": "Rang 2 der Trendliste, freier Platz",
+    "betrag": 150.0,
+    "anteil": 1.0
+   },
+   {
+    "art": "kauf",
+    "ticker": "IBE.MC",
+    "grund": "Rang 4 der Trendliste, freier Platz",
+    "betrag": 150.0,
+    "anteil": 1.0
+   },
+   {
+    "art": "kauf",
+    "ticker": "VWCE.DE",
+    "grund": "Kern: freies Geld in den Welt-ETF",
+    "betrag": 1050.0,
+    "anteil": 1.0
+   }
+  ],
+  "eingezahlt": 1500.0,
+  "vergleich_stueck": 8.785835068889433,
+  "vergleich_bezug": 170.36000061035156,
+  "letzter_tag": "2026-12-23",
+  "verlusttopf": 0.0,
+  "freibetrag_jahr": 0,
+  "freibetrag_genutzt": 0.0,
+  "steuer_gezahlt": 0.0,
+  "handel": [],
+  "verlauf": [
+   [
+    "2026-12-23",
+    1500.0,
+    1496.75
+   ]
+  ]
+ },
+ "berichte": [
+  {
+   "tag": "2026-12-23",
+   "wert": 1500.0,
+   "vergleich": 1496.75,
+   "diff": 0.0,
+   "text": "Die Simulation startet mit 1.500,00 € Spielgeld.",
+   "handel": []
+  }
+ ]
+}

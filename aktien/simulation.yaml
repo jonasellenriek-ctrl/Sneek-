@@ -1,0 +1,12 @@
+# Einmonatige Simulation mit Spielgeld. Überschreibt Werte aus konfig.yaml.
+start: 2026-12-23       # Schlusskurse, auf denen die erste Entscheidung beruht
+ende: 2027-01-28        # letzter Tag, der noch gewertet wird
+uebungsdepot:
+  startkapital: 1500
+  sparrate: 0
+strategie:
+  kern_anteil: 0.70     # bei 1.500 € wären 20 % auf mehrere Aktien verteilt zu kleine Beträge
+  anzahl_aktien: 3
+  max_pro_sektor: 1     # bei nur drei Aktien jede aus einer anderen Branche
+kern:
+  name: Welt-ETF von Vanguard   # kürzerer Name für die App

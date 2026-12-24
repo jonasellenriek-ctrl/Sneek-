@@ -1,0 +1,80 @@
+{
+ "start": "2026-12-23",
+ "ende": "2027-01-28",
+ "stand": "2026-12-23",
+ "beendet": false,
+ "einsatz": 1500.0,
+ "wert": 1500.0,
+ "vergleich": 1496.75,
+ "bargeld": 1500.0,
+ "gebuehren": 0.0,
+ "positionen": [],
+ "offen": [
+  {
+   "art": "kauf",
+   "ticker": "KO",
+   "name": "Coca-Cola",
+   "isin": "US1912161007",
+   "betrag": 150.0,
+   "anteil": 1.0,
+   "grund": "Platz 1 von 57 Firmen beim Kurstrend der letzten 12 Monate",
+   "pruefung": {
+    "ampel": "gelb",
+    "begruendung": "Coca-Cola streitet mit der US-Steuerbehörde. Bei einer Niederlage könnten rund 14 Milliarden Dollar fällig werden, das Urteil wird bis Mitte 2027 erwartet.",
+    "quelle": "https://www.tikr.com/blog/coca-cola-stock-the-irs-case-nobody-is-talking-about-could-move-shares",
+    "tag": "2026-12-24"
+   }
+  },
+  {
+   "art": "kauf",
+   "ticker": "CVX",
+   "name": "Chevron",
+   "isin": "US1667641005",
+   "betrag": 150.0,
+   "anteil": 1.0,
+   "grund": "Platz 2 von 57 Firmen beim Kurstrend der letzten 12 Monate",
+   "pruefung": {
+    "ampel": "gruen",
+    "begruendung": "Keine schweren Warnsignale gefunden. Der Kurs hängt stark am Ölpreis.",
+    "quelle": "https://aktiencheck.de/artikel/dow-jones-gewinner-2026-chevron-ueberholt-coca-cola",
+    "tag": "2026-12-24"
+   }
+  },
+  {
+   "art": "kauf",
+   "ticker": "IBE.MC",
+   "name": "Iberdrola",
+   "isin": "ES0144580Y14",
+   "betrag": 150.0,
+   "anteil": 1.0,
+   "grund": "Platz 4 von 57 Firmen beim Kurstrend der letzten 12 Monate",
+   "pruefung": {
+    "ampel": "gruen",
+    "begruendung": "Keine schweren Warnsignale gefunden. Die Zwischendividende wurde Mitte Dezember bestätigt, Jahreszahlen kommen im Februar.",
+    "quelle": "https://aktiencheck.de/artikel/iberdrola-news-aktuell",
+    "tag": "2026-12-24"
+   }
+  },
+  {
+   "art": "kauf",
+   "ticker": "VWCE.DE",
+   "name": "Welt-ETF von Vanguard",
+   "isin": "IE00BK5BQT80",
+   "betrag": 1050.0,
+   "anteil": 1.0,
+   "grund": "Grundlage des Depots, mehrere tausend Firmen weltweit",
+   "pruefung": null
+  }
+ ],
+ "gesperrt": [],
+ "berichte": [
+  {
+   "tag": "2026-12-23",
+   "wert": 1500.0,
+   "vergleich": 1496.75,
+   "diff": 0.0,
+   "text": "Die Simulation startet mit 1.500,00 € Spielgeld.",
+   "handel": []
+  }
+ ]
+}

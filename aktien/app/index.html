@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mein Übungsdepot</title>
+<meta name="claude:search" content="Eine App, die eine einmonatige Geldanlage-Simulation mit 1.500 Euro Spielgeld zeigt. Man sieht Depotwert und Vergleich mit einem Welt-ETF als Liniendiagramm, die gehaltenen Aktien, ein Tagebuch mit täglichen Berichten und eine Anleitung, wie man selbst online ein Depot eröffnet. Weiß mit blauem Kopf, unten eine Leiste mit drei Ansichten. Auch: Musterdepot, Börsenspiel, Portfolio-Tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#101418,#f1f4f8);--mut:light-dark(#56606b,#a3adb8);
+--line:light-dark(#dfe3e8,#2a313a);--soft:light-dark(#f2f5f9,#181d25);--top:light-dark(#0a5cff,#0b3fb0);--blue:light-dark(#0a5cff,#4d8dff);
+--good:light-dark(#0b7a43,#4fd08a);--bad:light-dark(#c2261f,#ff8078);--warn:light-dark(#8a5a00,#ffc24a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1000px;margin:auto}
+.top{background:var(--top);color:#fff}
+h1{font-size:18px;font-weight:600;margin:0}h2{font-size:26px;line-height:1.1;font-weight:800;margin:0 0 14px}h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
+.big{font-size:clamp(44px,12vw,76px);font-weight:800;line-height:1.05;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.facts{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:18px}.facts b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.prog{height:8px;border-radius:4px;background:#ffffff40;margin-top:22px}.prog i{display:block;height:8px;border-radius:4px;background:#fff;min-width:8px}
+.soft{background:var(--soft)}.mut{color:var(--mut)}.small{font-size:14px}
+.good{color:var(--good)}.bad{color:var(--bad)}.num{font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+#chart{position:relative}#chart svg{display:block;width:100%;height:260px;overflow:visible;touch-action:pan-y}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.4;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;margin-bottom:10px}.key i{display:inline-block;width:20px;border-top:3px solid var(--blue);vertical-align:middle;margin-right:6px}.key i.e{border-top:3px dashed var(--mut)}
+.split{display:flex;gap:2px;height:44px;margin:4px 0 18px}.split i{background:var(--blue);border-radius:4px}.split i+i{opacity:.72}
+.rows>div{padding:16px 0;border-top:1px solid var(--line)}.rows>div:last-child{border-bottom:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;gap:16px;align-items:baseline}.hd h3{margin:0}
+.rows p{margin:4px 0 0}
+.amp::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--good)}.amp.gelb::before{background:var(--warn)}.amp.rot::before{background:var(--bad)}
+ol{list-style:none;counter-reset:s;padding:0;margin:0}ol>li{counter-increment:s;position:relative;padding:0 0 22px 52px}
+ol>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--top);color:#fff;font-weight:800;display:grid;place-items:center}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tabs{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+.tabs a{flex:1;max-width:220px;font-size:15px;text-align:center;min-height:56px;display:grid;place-items:center;text-decoration:none;color:var(--mut);font-weight:600;border-top:3px solid transparent;margin-top:-1px}
+.tabs a[aria-current]{color:var(--blue);border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.top :focus-visible{outline-color:#fff}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+dt{font-weight:600}dd{margin:0 0 12px;color:var(--mut)}
+</style></head><body>
+<main id="heute">
+<div class="band top"><div class="in">
+<h1>Mein Übungsdepot mit Spielgeld</h1>
+<div class="big" id="wert">…</div><div id="gewinn"></div>
+<div class="facts" id="facts"></div>
+<div class="prog"><i id="prog"></i></div><div class="small" id="progt" style="margin-top:8px"></div>
+</div></div>
+<div class="band"><div class="in"><h2>Der letzte Bericht</h2><p class="mut" id="btag"></p><p id="btext" style="font-size:18px"></p></div></div>
+<div class="band soft" id="plan" hidden><div class="in"><h2 id="planh">Als Nächstes geplant</h2><p id="plant"></p><div class="split" id="split" aria-hidden="true"></div><div class="rows" id="offen"></div></div></div>
+<div class="band" id="verlauf" hidden><div class="in"><h2>So lief es bisher</h2>
+<div class="key"><span><i></i>Dein Spielgeld</span><span><i class="e"></i>Nur Welt-ETF</span></div>
+<div id="chart"><svg id="svg" role="img" tabindex="0" aria-label="Verlauf des Depotwerts, alle Werte stehen im Tagebuch"></svg><div id="tip" hidden></div></div></div></div>
+<div class="band soft" id="best" hidden><div class="in"><h2>Was gerade im Depot liegt</h2><div class="rows" id="pos"></div></div></div>
+<div class="band"><div class="in"><h2>Wie du das Ergebnis lesen solltest</h2>
+<p>Ein Monat ist an der Börse fast nur Zufall. Ein Plus heißt nicht, dass der Agent gut ist, und ein Minus nicht, dass er schlecht ist. Du siehst hier vor allem, wie sich Schwankungen anfühlen.</p>
+<p>Mit echten 1.500 € würde ich nur den Welt-ETF kaufen. Bei kleinen Aktienposten von 150 € kosten Kauf und Verkauf zusammen schon mehr als 1 % des Betrags.</p></div></div>
+</main>
+<main id="tagebuch" hidden>
+<div class="band top"><div class="in"><h1>Tagebuch</h1><div class="big" id="tage"></div><div>Ein Bericht für jeden Börsentag, der neueste zuerst</div></div></div>
+<div class="band"><div class="in rows" id="buch"></div></div>
+</main>
+<main id="selbst" hidden>
+<div class="band top"><div class="in"><h1>Selbst anlegen</h1><div class="big">5 Schritte</div><div>Alles online, ohne Berater. Depot und ETF-Sparplan gibt es kostenlos.</div></div></div>
+<div class="band"><div class="in"><ol>
+<li><h3>Notgroschen zurücklegen</h3><p>Drei bis sechs Monatsausgaben bleiben auf einem Tagesgeldkonto. Anlegen solltest du nur Geld, das du mindestens zehn Jahre nicht brauchst.</p></li>
+<li><h3>Broker aussuchen</h3><p>Ein Broker ist die Firma, bei der du online Aktien und ETFs kaufst. Für den Start reicht einer davon:</p>
+<table><thead><tr><th>Broker</th><th>Eine Order kostet</th><th>Passt, wenn du</th></tr></thead><tbody>
+<tr><td><a href="https://traderepublic.com">Trade Republic</a></td><td>1 €</td><td>es einfach am Handy willst</td></tr>
+<tr><td><a href="https://de.scalable.capital">Scalable Capital</a></td><td>ab 0,99 €</td><td>auch am Computer handeln willst</td></tr>
+<tr><td><a href="https://www.ing.de">ING</a></td><td>4,90 € + 0,25 %</td><td>lieber eine bekannte Bank willst</td></tr></tbody></table>
+<p class="small mut" style="margin-top:10px">Stand Dezember 2026 laut <a href="https://aktiencheck.de/artikel/broker-vergleich-anfaenger-guenstigster-broker-ordergebuehren-dezember-2026">Broker-Vergleich</a>, teils kommen Börsengebühren dazu. Sieh vor der Eröffnung auf der Preisseite nach.</p></li>
+<li><h3>Depot eröffnen</h3><p>Du brauchst Ausweis, Steuer-ID und dein Girokonto. Die Anmeldung läuft über die App oder Website des Brokers, deine Identität bestätigst du online. Unter 18 geht das nur zusammen mit den Eltern.</p></li>
+<li><h3>Freistellungsauftrag einrichten</h3><p>Im Depot unter „Steuern“. Damit bleiben bis zu 1.000 € Gewinn im Jahr steuerfrei, bei Ehepaaren 2.000 €.</p></li>
+<li><h3>Sparplan auf einen Welt-ETF starten</h3><p>Such im Depot nach <b>IE00BK5BQT80</b> (Vanguard FTSE All-World). Damit gehört dir ein kleines Stück von mehreren tausend Firmen weltweit. Wähle einen Betrag, den du jeden Monat übrig hast, und lass ihn laufen.</p></li>
+</ol></div></div>
+<div class="band soft"><div class="in"><h2>Finger weg, wenn jemand …</h2>
+<div class="rows"><div>dir feste oder garantierte hohe Gewinne verspricht</div><div>dich über WhatsApp, Telegram oder Instagram zum Investieren einlädt</div><div>Geld auf ein Privatkonto oder in Krypto überwiesen haben will</div><div>Zugriff auf dein Handy oder deinen Computer verlangt</div></div>
+<p style="margin-top:16px">Ob eine Firma zugelassen ist, siehst du in der <a href="https://portal.mvp.bafin.de/database/InstInfo/">Datenbank der Finanzaufsicht BaFin</a>.</p></div></div>
+<div class="band"><div class="in"><h2>Wörter kurz erklärt</h2><dl>
+<dt>Depot</dt><dd>Das Konto, in dem deine Aktien und ETFs liegen.</dd>
+<dt>Aktie</dt><dd>Ein kleiner Anteil an einer Firma. Geht die Firma pleite, ist das Geld meist weg.</dd>
+<dt>ETF</dt><dd>Ein Korb aus vielen Aktien, den du wie eine einzelne Aktie kaufst.</dd>
+<dt>Order</dt><dd>Ein Kauf- oder Verkaufsauftrag an deinen Broker.</dd>
+<dt>ISIN</dt><dd>Die eindeutige Nummer eines Wertpapiers. Vergleiche sie vor jedem Kauf.</dd></dl>
+<p class="mut">Auch ein Welt-ETF kann zeitweise um ein Drittel oder mehr fallen. Diese Seite ersetzt keine persönliche Beratung.</p></div></div>
+</main>
+<nav class="tabs" aria-label="Ansichten"><a href="#heute">Heute</a><a href="#tagebuch">Tagebuch</a><a href="#selbst">Selbst anlegen</a></nav>
+<script>{
+const $=i=>document.getElementById(i),eur=v=>v.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const dat=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const lang=s=>dat(s).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}),kurz=s=>dat(s).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'});
+const vz=v=>(v>=0?'+':'−')+eur(Math.abs(v)),pz=v=>(v>=0?'+':'−')+Math.abs(v*100).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' %',kl=v=>v>=0?'good':'bad';
+const pruef=p=>p?`<p class="small"><span class="amp ${p.ampel=='gelb'?'gelb':p.ampel=='rot'?'rot':''}">${p.ampel=='gelb'?'Achtung: ':p.ampel=='rot'?'Gesperrt: ':'Geprüft: '}${esc(p.begruendung)}</span>${/^https:\/\//.test(p.quelle)?` <a href="${esc(p.quelle)}">Quelle</a>`:''}</p>`:'';
+const zeig=()=>{const h=['heute','tagebuch','selbst'].find(x=>'#'+x==location.hash)||'heute';for(const m of document.querySelectorAll('main'))m.hidden=m.id!=h;
+ for(const a of document.querySelectorAll('.tabs a'))a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
+addEventListener('hashchange',zeig);zeig();
+let D,ro;
+const male=()=>{const s=$('svg'),B=D.berichte,w=s.clientWidth,H=260,L=8,R=62,T=14,U=26;if(!w)return;
+ const a=dat(D.start).getTime(),e=dat(D.ende).getTime(),v=B.flatMap(b=>[b.wert,b.vergleich]).concat(D.einsatz);let lo=Math.min(...v),hi=Math.max(...v);const m=Math.max(6,(hi-lo)*.15);lo-=m;hi+=m;
+ const x=t=>L+(dat(t).getTime()-a)/(e-a)*(w-L-R),y=q=>T+(hi-q)/(hi-lo)*(H-T-U),pf=k=>B.map((b,i)=>(i?'L':'M')+x(b.tag).toFixed(1)+' '+y(b[k]).toFixed(1)).join('');
+ const st=[lo+m/2,D.einsatz,hi-m/2].filter((q,i)=>i==1||Math.abs(y(q)-y(D.einsatz))>24);
+ s.innerHTML=st.map(q=>`<line x1="${L}" x2="${w-R}" y1="${y(q)}" y2="${y(q)}" stroke="var(--line)"/><text x="${w-R+8}" y="${y(q)+4}" font-size="13" fill="var(--mut)">${Math.round(q).toLocaleString('de-DE')} €</text>`).join('')
+ +`<text x="${L}" y="${H-4}" font-size="13" fill="var(--mut)">${kurz(D.start)}</text><text x="${w-R}" y="${H-4}" text-anchor="end" font-size="13" fill="var(--mut)">${kurz(D.ende)} Ende</text>
+ <path d="${pf('vergleich')}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4"/><path d="${pf('wert')}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+ <circle cx="${x(B.at(-1).tag)}" cy="${y(B.at(-1).wert)}" r="5" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/><line id="fk" y1="${T}" y2="${H-U}" stroke="var(--ink)" visibility="hidden"/>`;
+ const tip=$('tip');let n=B.length-1;const auf=i=>{n=Math.max(0,Math.min(B.length-1,i));const b=B[n],px=x(b.tag),f=$('fk');f.setAttribute('x1',px);f.setAttribute('x2',px);f.setAttribute('visibility','visible');
+  tip.hidden=false;tip.innerHTML=`<b>${eur(b.wert)}</b> Spielgeld<br><b>${eur(b.vergleich)}</b> Welt-ETF<br>${lang(b.tag)}`;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,px-tip.offsetWidth/2))+'px'},zu=()=>{tip.hidden=true;$('fk').setAttribute('visibility','hidden')};
+ s.onpointermove=s.onpointerdown=ev=>{const px=ev.clientX-s.getBoundingClientRect().left;let g=0;B.forEach((b,i)=>{if(Math.abs(x(b.tag)-px)<Math.abs(x(B[g].tag)-px))g=i});auf(g)};s.onpointerleave=zu;s.onblur=zu;s.onfocus=()=>auf(n);
+ s.onkeydown=ev=>{if(ev.key=='ArrowLeft')auf(n-1);if(ev.key=='ArrowRight')auf(n+1)}};
+const baue=d=>{D=d;const B=d.berichte,b=B.at(-1),g=d.wert-d.einsatz,ab=d.wert-d.vergleich,leer=!d.positionen.length&&B.length==1;
+ $('wert').textContent=eur(d.wert);
+ $('gewinn').textContent=leer?'Startklar. Noch ist alles Bargeld.':`${vz(g)} (${pz(g/d.einsatz)}) seit dem Start`;
+ $('facts').innerHTML=[['Eingesetzt',eur(d.einsatz)],...(leer?[]:[['Gegen Welt-ETF',vz(ab)],['Bargeld',eur(d.bargeld)],['Gebühren',eur(d.gebuehren)]])].map(f=>`<div><b>${f[1]}</b>${f[0]}</div>`).join('');
+ const a=dat(d.start),e=dat(d.ende),an=(dat(d.stand)-a)/(e-a);$('prog').style.width=Math.min(100,an*100)+'%';
+ $('progt').textContent=d.beendet?`Die Simulation ist seit dem ${lang(d.ende)} beendet.`:`Läuft bis ${lang(d.ende)}. Kurse vom ${lang(d.stand)}.`;
+ $('btag').textContent=lang(b.tag);$('btext').textContent=b.text;
+ if(d.offen.length||d.gesperrt.length){$('plan').hidden=false;const k=d.offen.filter(o=>o.art=='kauf'),sum=k.reduce((s,o)=>s+o.betrag,0);
+  $('plant').textContent=leer?'Der Agent kauft zum Schlusskurs am Montag, 28. Dezember, weil die Börse über Weihnachten geschlossen ist. Der Bericht dazu kommt am Dienstagmorgen.':'Diese Aufträge werden zum Schlusskurs am nächsten Börsentag gebucht.';
+  $('split').hidden=!k.length;$('split').style.display=k.length?'':'none';$('split').innerHTML=[...k].sort((x,y)=>y.betrag-x.betrag).map(o=>`<i style="flex:${+o.betrag}"></i>`).join('');
+  $('offen').innerHTML=[...d.offen].sort((x,y)=>y.betrag-x.betrag).map(o=>`<div><div class="hd"><h3>${esc(o.name)}</h3><b class="num">${o.art=='kauf'?eur(o.betrag):o.anteil>=1?'alles':'teilweise'}</b></div><p class="mut">${o.art=='kauf'?'Kaufen':'Verkaufen'}: ${esc(o.grund)}</p>${pruef(o.pruefung)}</div>`).join('')
+  +d.gesperrt.map(o=>`<div><h3>${esc(o.name)}</h3>${pruef(o)}</div>`).join('')}
+ if(d.positionen.length){$('best').hidden=false;$('pos').innerHTML=d.positionen.map(p=>{const q=p.wert-p.einsatz;return`<div><div class="hd"><h3>${esc(p.name)}</h3><b class="num">${eur(p.wert)}</b></div>
+  <div class="hd small"><span class="mut">${esc(p.sektor)}, seit ${kurz(p.seit)}</span><span class="num ${kl(q)}">${vz(q)} (${pz(q/p.einsatz)})</span></div><p class="mut small">Warum gekauft: ${esc(p.grund)}. ISIN ${esc(p.isin)}</p>${pruef(p.pruefung)}</div>`}).join('')}
+ $('tage').textContent=B.length+(B.length==1?' Bericht':' Berichte');
+ $('buch').innerHTML=[...B].reverse().map((r,i)=>`<div><div class="hd"><h3>${lang(r.tag)}</h3><b class="num">${eur(r.wert)}</b></div>${i<B.length-1?`<div class="small num ${kl(r.diff)}">${vz(r.diff)} zum Vortag</div>`:''}<p>${esc(r.text)}</p>${r.handel.map(h=>`<p class="small mut">${h.art=='kauf'?'Gekauft':'Verkauft'}: ${esc(h.name)} für ${eur(h.betrag)}. ${esc(h.grund)}</p>`).join('')}</div>`).join('');
+ if(B.length>1){$('verlauf').hidden=false;ro=new ResizeObserver(male);ro.observe($('svg'))}};
+fetch('daten.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(baue).catch(()=>{$('wert').textContent='Keine Daten';$('gewinn').textContent='Die Kurse konnten nicht geladen werden. Lade die Seite neu.'});
+}</script></body></html>

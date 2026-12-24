@@ -41,6 +41,11 @@ Deshalb: Der ETF ist der eigentliche Vermögensaufbau. Der Aktienteil ist ein be
 Lass das Übungsdepot **mindestens sechs Monate** laufen, bevor du echtes Geld in Einzelaktien steckst.
 Auch das ist kein Beweis, aber du merkst, ob du mit den Schwankungen zurechtkommst.
 
+## Einmonatige Simulation mit App
+`python -m aktien.main simulation` rechnet ein eigenes Übungsdepot mit 1.500 € weiter (23.12.2026 bis 28.1.2027,
+Einstellungen in `aktien/simulation.yaml`) und schreibt die Daten der App nach `aktien/app/daten.json`.
+Der Stand liegt in `state/simulation.json`, die Nachrichtenprüfung in `state/simulation_urteile.json`.
+
 ## Einrichtung
 
 ### 1. Agent starten

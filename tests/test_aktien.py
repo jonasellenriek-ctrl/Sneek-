@@ -237,3 +237,29 @@ def test_mailfehler_laesst_stand_unveraendert(cfg, monkeypatch, tmp_path):
     with pytest.raises(SystemExit):
         main.lauf(cfg, argparse.Namespace(trocken=False, vorschau=None, immer=False))
     assert not (tmp_path / "s.json").exists()
+
+
+def test_simulation_ein_monat(cfg, monkeypatch, tmp_path):
+    from aktien import simulation
+    for name, datei in (("STAND", "s.json"), ("URTEILE", "u.json"), ("APP_DATEN", "d.json")):
+        monkeypatch.setattr(simulation, name, tmp_path / datei)
+    voll = markt(ende="2027-02-10")
+    def bis(tag):
+        monkeypatch.setattr(kurse, "lade", lambda *a, **k: kurse.Kurse(voll.eur.loc[:tag], voll.nativ.loc[:tag]))
+        simulation.lauf(cfg)
+        return json.loads((tmp_path / "d.json").read_text())
+    a = bis("2026-12-23")
+    assert a["wert"] == 1500 and not a["positionen"] and len(a["berichte"]) == 1
+    kaeufe = [o for o in a["offen"] if o["ticker"] != KERN]
+    assert 0 < len(kaeufe) <= 3 and all(o["betrag"] == 150 for o in kaeufe)
+    # rotes Urteil nachtragen und denselben Tag erneut rechnen: gesperrt, kein doppelter Bericht
+    rot = kaeufe[0]["ticker"]
+    (tmp_path / "u.json").write_text(json.dumps({rot: {"ampel": "rot", "begruendung": "x", "quelle": ""}}))
+    b = bis("2026-12-23")
+    assert rot not in {o["ticker"] for o in b["offen"]} and len(b["berichte"]) == 1
+    c = bis("2027-01-08")
+    assert c["positionen"] and rot not in {p["ticker"] for p in c["positionen"]}
+    assert [x["tag"] for x in c["berichte"]] == [str(t.date()) for t in voll.eur.loc["2026-12-23":"2027-01-08"].index]
+    z = bis("2027-02-10")
+    assert z["stand"] == "2027-01-28"                  # nach dem Ende zählt nichts mehr
+    assert z["wert"] == pytest.approx(z["bargeld"] + sum(p["wert"] for p in z["positionen"]), abs=0.05)
