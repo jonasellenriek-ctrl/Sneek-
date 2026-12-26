@@ -1,6 +1,6 @@
 {
  "last_run": {
-  "google_shopping": 1798207068
+  "google_shopping": 1798291133
  },
  "links": {
   "google|ABOUT YOU|5PM Sneaker low 'MARINE' Damen Gr\u00f6\u00dfe": "https://www.aboutyou.de/p/5pm/sneaker-low-marine-31733261?vid=89964705&view=adp&om_channel=PLA&force-language=1&srsltid=AYCX9vLKlGTc-W7K4TVDPrTg_s2H8M2oaF2FsCkUhDWMGoqdkZmZ7T9Ix1M",
@@ -21,6 +21,7 @@
   "google|Basketball Emotion|Nike Book 2 Herren Sunburst": "https://www.basketballemotion.com/de/kaufen/basketballschuhe/nike/book-2-court-purple-sail-platinum-violet-black-clay",
   "google|Basketball Emotion|Nike Book 2 Sedona McDonald's": "https://www.basketballemotion.com/de/kaufen/basketballschuhe/nike/book-2-m-sanddrift-dusty-cactus-lt-british-tan-red-sta",
   "google|Basketball Emotion|Nike Book 2 Sunburst": "https://www.basketballemotion.com/de/kaufen/basketballschuhe/nike/book-2-court-purple-sail-platinum-violet-black-clay",
+  "google|Coproom|Nike Kobe 8 Protro Halo": "https://cop-room.com/en/products/nike-kobe-8-protro-halo?variant=49021625860439&srsltid=AY6E960PEu65su9vRTzKNgiuLaq2EHGUdl6YrNd7GcaZfoc6ZrxwcGoY1j0",
   "google|Ekinsport.com|Basketballschuhe Puma MB.06 Shooting Star": "https://www.ekinsport.com/de/mb06-shooting-star-dark-amethyst-lavender-alert-pu-313624-01?productId=253911&color-id=515&size-id=10897&srsltid=AYCX9vI6ygnICRDtytMV5LrXAah1FesYgJIoTkjzat3AALoHEFUPZhZ8LVA",
   "google|Footlocker.de|Air Jordan 40 Herren": "https://www.footlocker.de/de/product/~/314105736004.html?channable=03fd8669640033313431303537333630303431323095&srsltid=AYCX9vIea_tgq_LbzbO67HRaq999X6XZWaRXpCeoXy-T9lGTVco3-Rrej8w",
   "google|Footlocker.de|Puma MB World.01 Basketballschuhe Unisex": "https://www.footlocker.de/de/product/~/314109854704.html?channable=03fd86696400333134313039383534373034313035e2&srsltid=AYCX9vIO0NXePteZ6Lb0p_h3nJOmIvhcHb2qPXRFqn7-1c2KpNInJKQ4Ol8",
@@ -192,6 +193,10 @@
    "price": 80.0,
    "ts": 1794692664
   },
+  "stockx|nike-kobe-6-protro-coals|16": {
+   "price": 280.0,
+   "ts": 1798291176
+  },
   "stockx|nike-kobe-8-protro-shanghai-fireworks-2026|16": {
    "price": 262.0,
    "ts": 1795246296
@@ -202,7 +207,7 @@
   },
   "stockx|nike-kobe-a-d-protro-ruthless-precision|16": {
    "price": 197.0,
-   "ts": 1798207103
+   "ts": 1798291176
   }
  }
 }
