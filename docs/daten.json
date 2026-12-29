@@ -1,22 +1,39 @@
 {
  "start": "2026-12-23",
  "ende": "2027-01-28",
- "stand": "2026-12-23",
+ "stand": "2026-12-28",
  "beendet": false,
  "einsatz": 1500.0,
- "wert": 1500.0,
- "vergleich": 1496.75,
- "bargeld": 1500.0,
- "gebuehren": 0.0,
- "positionen": [],
- "offen": [
+ "wert": 1493.76,
+ "vergleich": 1507.82,
+ "bargeld": 0.0,
+ "gebuehren": 4.0,
+ "positionen": [
   {
-   "art": "kauf",
+   "ticker": "VWCE.DE",
+   "name": "Welt-ETF von Vanguard",
+   "isin": "IE00BK5BQT80",
+   "kern": true,
+   "sektor": "Welt-ETF",
+   "wert": 1047.43,
+   "einsatz": 1050.0,
+   "kurs": 171.62,
+   "stueck": 6.1032,
+   "seit": "2026-12-28",
+   "grund": "Grundlage des Depots, mehrere tausend Firmen weltweit",
+   "pruefung": null
+  },
+  {
    "ticker": "KO",
    "name": "Coca-Cola",
    "isin": "US1912161007",
-   "betrag": 150.0,
-   "anteil": 1.0,
+   "kern": false,
+   "sektor": "Basiskonsum",
+   "wert": 148.78,
+   "einsatz": 150.0,
+   "kurs": 88.67,
+   "stueck": 1.6779,
+   "seit": "2026-12-28",
    "grund": "Platz 1 von 57 Firmen beim Kurstrend der letzten 12 Monate",
    "pruefung": {
     "ampel": "gelb",
@@ -26,12 +43,16 @@
    }
   },
   {
-   "art": "kauf",
    "ticker": "CVX",
    "name": "Chevron",
    "isin": "US1667641005",
-   "betrag": 150.0,
-   "anteil": 1.0,
+   "kern": false,
+   "sektor": "Energie",
+   "wert": 148.78,
+   "einsatz": 150.0,
+   "kurs": 199.29,
+   "stueck": 0.7465,
+   "seit": "2026-12-28",
    "grund": "Platz 2 von 57 Firmen beim Kurstrend der letzten 12 Monate",
    "pruefung": {
     "ampel": "gruen",
@@ -41,12 +62,16 @@
    }
   },
   {
-   "art": "kauf",
    "ticker": "IBE.MC",
    "name": "Iberdrola",
    "isin": "ES0144580Y14",
-   "betrag": 150.0,
-   "anteil": 1.0,
+   "kern": false,
+   "sektor": "Versorger",
+   "wert": 148.78,
+   "einsatz": 150.0,
+   "kurs": 23.9,
+   "stueck": 6.225,
+   "seit": "2026-12-28",
    "grund": "Platz 4 von 57 Firmen beim Kurstrend der letzten 12 Monate",
    "pruefung": {
     "ampel": "gruen",
@@ -54,18 +79,9 @@
     "quelle": "https://aktiencheck.de/artikel/iberdrola-news-aktuell",
     "tag": "2026-12-24"
    }
-  },
-  {
-   "art": "kauf",
-   "ticker": "VWCE.DE",
-   "name": "Welt-ETF von Vanguard",
-   "isin": "IE00BK5BQT80",
-   "betrag": 1050.0,
-   "anteil": 1.0,
-   "grund": "Grundlage des Depots, mehrere tausend Firmen weltweit",
-   "pruefung": null
   }
  ],
+ "offen": [],
  "gesperrt": [],
  "berichte": [
   {
@@ -75,6 +91,59 @@
    "diff": 0.0,
    "text": "Die Simulation startet mit 1.500,00 € Spielgeld.",
    "handel": []
+  },
+  {
+   "tag": "2026-12-28",
+   "wert": 1493.76,
+   "vergleich": 1507.82,
+   "diff": -6.24,
+   "text": "Dein Spielgeld ist 1.493,76 € wert, 6,24 € weniger als am Börsentag davor. Gekauft: Coca-Cola, Chevron, Iberdrola, Welt-ETF von Vanguard. Nur mit dem Welt-ETF hättest du 1.507,82 €, also 14,06 € mehr.",
+   "handel": [
+    {
+     "tag": "2026-12-28",
+     "art": "kauf",
+     "ticker": "KO",
+     "stueck": 1.6779,
+     "kurs": 88.6675,
+     "gewinn": 0.0,
+     "grund": "Platz 1 von 57 Firmen beim Kurstrend der letzten 12 Monate",
+     "name": "Coca-Cola",
+     "betrag": 148.78
+    },
+    {
+     "tag": "2026-12-28",
+     "art": "kauf",
+     "ticker": "CVX",
+     "stueck": 0.7465,
+     "kurs": 199.2917,
+     "gewinn": 0.0,
+     "grund": "Platz 2 von 57 Firmen beim Kurstrend der letzten 12 Monate",
+     "name": "Chevron",
+     "betrag": 148.77
+    },
+    {
+     "tag": "2026-12-28",
+     "art": "kauf",
+     "ticker": "IBE.MC",
+     "stueck": 6.225,
+     "kurs": 23.9,
+     "gewinn": 0.0,
+     "grund": "Platz 4 von 57 Firmen beim Kurstrend der letzten 12 Monate",
+     "name": "Iberdrola",
+     "betrag": 148.78
+    },
+    {
+     "tag": "2026-12-28",
+     "art": "kauf",
+     "ticker": "VWCE.DE",
+     "stueck": 6.1032,
+     "kurs": 171.62,
+     "gewinn": 0.0,
+     "grund": "Grundlage des Depots, mehrere tausend Firmen weltweit",
+     "name": "Welt-ETF von Vanguard",
+     "betrag": 1047.43
+    }
+   ]
   }
  ]
 }
