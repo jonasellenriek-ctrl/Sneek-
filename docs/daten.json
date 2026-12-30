@@ -24,6 +24,25 @@
    "pruefung": null
   },
   {
+   "ticker": "IBE.MC",
+   "name": "Iberdrola",
+   "isin": "ES0144580Y14",
+   "kern": false,
+   "sektor": "Versorger",
+   "wert": 149.03,
+   "einsatz": 150.0,
+   "kurs": 23.94,
+   "stueck": 6.225,
+   "seit": "2026-12-28",
+   "grund": "Platz 4 von 57 Firmen beim Kurstrend der letzten 12 Monate",
+   "pruefung": {
+    "ampel": "gruen",
+    "begruendung": "Keine schweren Warnsignale gefunden. Die Zwischendividende wurde Mitte Dezember bestätigt, Jahreszahlen kommen im Februar.",
+    "quelle": "https://aktiencheck.de/artikel/iberdrola-news-aktuell",
+    "tag": "2026-12-24"
+   }
+  },
+  {
    "ticker": "KO",
    "name": "Coca-Cola",
    "isin": "US1912161007",
@@ -58,25 +77,6 @@
     "ampel": "gruen",
     "begruendung": "Keine schweren Warnsignale gefunden. Der Kurs hängt stark am Ölpreis.",
     "quelle": "https://aktiencheck.de/artikel/dow-jones-gewinner-2026-chevron-ueberholt-coca-cola",
-    "tag": "2026-12-24"
-   }
-  },
-  {
-   "ticker": "IBE.MC",
-   "name": "Iberdrola",
-   "isin": "ES0144580Y14",
-   "kern": false,
-   "sektor": "Versorger",
-   "wert": 148.78,
-   "einsatz": 150.0,
-   "kurs": 23.9,
-   "stueck": 6.225,
-   "seit": "2026-12-28",
-   "grund": "Platz 4 von 57 Firmen beim Kurstrend der letzten 12 Monate",
-   "pruefung": {
-    "ampel": "gruen",
-    "begruendung": "Keine schweren Warnsignale gefunden. Die Zwischendividende wurde Mitte Dezember bestätigt, Jahreszahlen kommen im Februar.",
-    "quelle": "https://aktiencheck.de/artikel/iberdrola-news-aktuell",
     "tag": "2026-12-24"
    }
   }
