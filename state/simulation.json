@@ -5,12 +5,12 @@
    "KO": {
     "stueck": 1.677917741152471,
     "kaufkurs": 89.39651588460654,
-    "bezug": 94.69999694824219
+    "bezug": 94.11000061035156
    },
    "CVX": {
     "stueck": 0.7465281784989075,
     "kaufkurs": 200.93012470288087,
-    "bezug": 215.1300048828125
+    "bezug": 213.1199951171875
    },
    "IBE.MC": {
     "stueck": 6.214571070548836,
@@ -20,14 +20,14 @@
    "VWCE.DE": {
     "stueck": 6.103186612956785,
     "kaufkurs": 172.04127394218918,
-    "bezug": 172.16000366210938
+    "bezug": 173.13999938964844
    }
   },
   "offen": [],
   "eingezahlt": 1500.0,
   "vergleich_stueck": 8.785835068889433,
-  "vergleich_bezug": 172.16000366210938,
-  "letzter_tag": "2026-12-29",
+  "vergleich_bezug": 173.13999938964844,
+  "letzter_tag": "2026-12-30",
   "verlusttopf": 0.0,
   "freibetrag_jahr": 0,
   "freibetrag_genutzt": 0.0,
@@ -85,6 +85,11 @@
     "2026-12-29",
     1498.03,
     1512.57
+   ],
+   [
+    "2026-12-30",
+    1502.98,
+    1521.18
    ]
   ]
  },
@@ -156,6 +161,14 @@
    "vergleich": 1512.57,
    "diff": 4.27,
    "text": "Dein Spielgeld ist 1.498,03 € wert, 4,27 € mehr als am Börsentag davor. Am besten lief Chevron (+1,1 %), am schwächsten Iberdrola (-0,5 %). Der Agent hat nichts gekauft oder verkauft. Nur mit dem Welt-ETF hättest du 1.512,57 €, also 14,54 € mehr.",
+   "handel": []
+  },
+  {
+   "tag": "2026-12-30",
+   "wert": 1502.98,
+   "vergleich": 1521.18,
+   "diff": 4.95,
+   "text": "Dein Spielgeld ist 1.502,98 € wert, 4,95 € mehr als am Börsentag davor. Am besten lief Welt-ETF von Vanguard (+0,6 %), am schwächsten Chevron (-0,5 %). Der Agent hat nichts gekauft oder verkauft. Nur mit dem Welt-ETF hättest du 1.521,18 €, also 18,20 € mehr.",
    "handel": []
   }
  ]
